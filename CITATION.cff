@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the following paper."
+title: "Economical Analysis of Optimal Charging Station Upgrade Time"
+type: article
+authors:
+  - given-names: Huanyu
+    family-names: Yan
+    affiliation: "The Chinese University of Hong Kong (Shenzhen)"
+    email: huanyuyan@link.cuhk.edu.cn
+  - given-names: Xiaoying
+    family-names: Tang
+    affiliation: "The Chinese University of Hong Kong (Shenzhen)"
+    email: tangxiaoying@cuhk.edu.cn
+journal:
+  name: "IEEE Transactions on Transportation Electrification"
+  publisher:
+    name: "IEEE"
+date-released: "2026"
+url: "https://ieeexplore.ieee.org/abstract/document/11406201"
+keywords:
+  - charging station
+  - upgrade time
+  - game theory
+  - Hotelling model
+  - Stackelberg game
+  - electric vehicle
+  - duopoly
+  - monopoly
+  - dynamic demand
+license: MIT
