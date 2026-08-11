@@ -4,13 +4,57 @@
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![IEEE TTE](https://img.shields.io/badge/IEEE-TTE-green.svg)](https://ieeexplore.ieee.org/abstract/document/11406201)
 
-> **Paper**: Huanyu Yan and Xiaoying Tang, "Economical Analysis of Optimal Charging Station Upgrade Time," *IEEE Transactions on Transportation Electrification (TTE)*, 2026.
+> **Paper**: Huanyu Yan, Nanjun Zheng, Dule Zhao, and Xiaoying Tang, "Economical Analysis of Optimal Charging Station Upgrade Time," *IEEE Transactions on Transportation Electrification (TTE)*, 2026.
 >
 > **Paper Link**: <https://ieeexplore.ieee.org/abstract/document/11406201>
 >
-> **Authors**: Huanyu Yan (huanyuyan@link.cuhk.edu.cn), Xiaoying Tang (tangxiaoying@cuhk.edu.cn)
+> **Authors**: Huanyu Yan (huanyuyan@link.cuhk.edu.cn), Nanjun Zheng (nanjunzheng@link.cuhk.edu.cn), Dule Zhao (dulezhao@link.cuhk.edu.cn), Xiaoying Tang (tangxiaoying@cuhk.edu.cn)
 >
 > **Affiliation**: School of Science and Engineering, The Chinese University of Hong Kong (Shenzhen)
+
+---
+
+## Background: The Charging Station Upgrade Dilemma
+
+Imagine you own a charging station. Your competitor just installed
+liquid-cooled superchargers and is stealing all your customers. You want
+to upgrade too — but the equipment is astronomically expensive right now.
+Wait a year or two, and the price will drop dramatically. But by then,
+will you have lost all your customers?
+
+**Upgrade early** to capture the market, or **wait** for cheaper
+equipment? This is the fundamental trade-off this paper solves.
+
+<div align="center">
+
+<img src="figures/fig1_power_evolution.jpg" width="850">
+
+**Fig. 1** — The evolution of charging power and equipment cost. Power has surged 300x in 13 years, while costs remain high and decline only gradually.
+
+</div>
+
+### Our Approach: Multi-Level Game Framework
+
+We model this as a **multi-level game** combining the Hotelling spatial
+competition model with Stackelberg game theory. The market evolves
+through three phases as stations decide when to upgrade:
+
+<div align="center">
+
+<img src="figures/fig2_framework.jpg" width="850">
+
+**Fig. 2** — Multi-level game framework for monopoly (left) and duopoly (right) markets.
+
+<img src="figures/fig3_three_phases.jpg" width="600">
+
+**Fig. 3** — Three phases of market evolution: Slow-Slow -> Fast-Slow -> Fast-Fast.
+
+</div>
+
+### Real-World Case Study: Shenzhen, China
+
+Parameters are calibrated from **Shenzhen** - one of the world's largest
+EV markets (~13 million EV trips/month, ~2000 km²).
 
 ---
 
@@ -123,7 +167,10 @@ code_to_public/
 │   └── plot_charging_power_evolution.py   # Technology evolution background
 ├── examples/
 │   └── quick_start.py                     # Quick start demo script
-└── figures/                               # Output directory for generated figures
+└── figures/                               # Paper figures & plot output
+    ├── fig1_power_evolution.jpg           # Charging power & cost evolution
+    ├── fig2_framework.jpg                 # Multi-level game framework
+    └── fig3_three_phases.jpg              # Three phases of market evolution
 ```
 
 ---
@@ -366,11 +413,11 @@ If you use this code in your research, please cite the paper:
 
 ```bibtex
 @article{yan2026economical,
-  title={Economical Analysis of Optimal Charging Station Upgrade Time},
-  author={Yan, Huanyu and Tang, Xiaoying},
+  title={Economical analysis of optimal charging station upgrade time},
+  author={Yan, Huanyu and Zheng, Nanjun and Zhao, Dule and Tang, Xiaoying},
   journal={IEEE Transactions on Transportation Electrification},
   year={2026},
-  url={https://ieeexplore.ieee.org/abstract/document/11406201}
+  publisher={IEEE}
 }
 ```
 
@@ -384,8 +431,8 @@ This project is licensed under the MIT License — see [LICENSE](LICENSE) for de
 
 ## Contact
 
-- **Huanyu Yan** — huanyuyan@link.cuhk.edu.cn
-- **Xiaoying Tang** — tangxiaoying@cuhk.edu.cn
+- **Huanyu Yan** (First Author) - huanyuyan@link.cuhk.edu.cn
+- **Xiaoying Tang** (Corresponding Author) - tangxiaoying@cuhk.edu.cn
 - **Lab**: <https://xiaoyingtang-cuhk.github.io/zh/index.html>
 - **Affiliation**: School of Science and Engineering, The Chinese University of Hong Kong (Shenzhen)
 
@@ -403,6 +450,10 @@ year: 2026
 authors:
   - name: Huanyu Yan
     email: huanyuyan@link.cuhk.edu.cn
+  - name: Nanjun Zheng
+    email: nanjunzheng@link.cuhk.edu.cn
+  - name: Dule Zhao
+    email: dulezhao@link.cuhk.edu.cn
   - name: Xiaoying Tang
     email: tangxiaoying@cuhk.edu.cn
 language: Python
