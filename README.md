@@ -3,6 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![IEEE TTE](https://img.shields.io/badge/IEEE-TTE-green.svg)](https://ieeexplore.ieee.org/abstract/document/11406201)
+[![DOI](https://img.shields.io/badge/DOI-10.1109%2FTTE.2026.3667065-blue)](https://doi.org/10.1109/TTE.2026.3667065)
 
 > **Paper**: Huanyu Yan, Nanjun Zheng, Dule Zhao, and Xiaoying Tang, "Economical Analysis of Optimal Charging Station Upgrade Time," *IEEE Transactions on Transportation Electrification (TTE)*, 2026.
 >
@@ -11,6 +12,8 @@
 > **Authors**: Huanyu Yan (huanyuyan@link.cuhk.edu.cn), Nanjun Zheng (nanjunzheng@link.cuhk.edu.cn), Dule Zhao (dulezhao@link.cuhk.edu.cn), Xiaoying Tang (tangxiaoying@cuhk.edu.cn)
 >
 > **Affiliation**: School of Science and Engineering, The Chinese University of Hong Kong (Shenzhen)
+
+**TL;DR** — When should a charging station upgrade from slow (AC) to fast (DC) charging? We model the decision as a multi-level game combining Hotelling spatial competition with Stackelberg leader–follower dynamics, and derive closed-form optimal upgrade times for monopoly, duopoly, and dynamic-demand markets. Calibrated on Shenzhen data, the model shows that when fast-charging adoption grows faster than the profit discount rate, never upgrading can be optimal.
 
 ---
 
@@ -27,7 +30,7 @@ equipment? This is the fundamental trade-off this paper solves.
 
 <div align="center">
 
-<img src="figures/fig1_power_evolution.jpg" width="850">
+<img src="figures/fig1_power_evolution.jpg" width="850" alt="Charging power increased roughly 300x over 13 years while equipment cost declined only gradually">
 
 **Fig. 1** — The evolution of charging power and equipment cost. Power has surged 300x in 13 years, while costs remain high and decline only gradually.
 
@@ -41,11 +44,11 @@ through three phases as stations decide when to upgrade:
 
 <div align="center">
 
-<img src="figures/fig2_framework.jpg" width="850">
+<img src="figures/fig2_framework.jpg" width="850" alt="Multi-level game framework for monopoly (left) and duopoly (right) charging station markets">
 
 **Fig. 2** — Multi-level game framework for monopoly (left) and duopoly (right) markets.
 
-<img src="figures/fig3_three_phases.jpg" width="600">
+<img src="figures/fig3_three_phases.jpg" width="600" alt="Three phases of market evolution: slow-slow, fast-slow, and fast-fast">
 
 **Fig. 3** — Three phases of market evolution: Slow-Slow -> Fast-Slow -> Fast-Fast.
 
@@ -61,6 +64,7 @@ EV markets (~13 million EV trips/month, ~2000 km²).
 ## Table of Contents
 
 - [Overview](#overview)
+- [中文摘要](#中文摘要)
 - [Key Contributions](#key-contributions)
 - [Method Summary](#method-summary)
 - [Repository Structure](#repository-structure)
@@ -84,6 +88,12 @@ The problem is motivated by a fundamental trade-off:
 - **Upgrade late**: Benefit from lower equipment costs, but risk losing customers to competitors.
 
 We model this decision using **game theory** and the **Hotelling spatial competition model**, analyzing three market scenarios: monopoly, duopoly (Stackelberg), and dynamic demand.
+
+## 中文摘要
+
+本文研究充电站运营商何时将慢充（AC）升级为快充（DC）的最优时机。我们同时考虑两类因素：充电站之间的空间竞争（Hotelling 模型），以及设备成本随时间下降、快充用户比例随时间上升的动态过程。文章构建多层级博弈框架，分别求解垄断、双寡头（Stackelberg）和动态需求三种情形下的最优升级时间，并证明非凹利润函数下全局最优解的存在性与唯一性。基于深圳真实数据校准的算例表明，当快充用户比例的增长率超过利润折现率时，"永不升级"反而可能是最优策略。
+
+**关键词**：充电站升级、升级时机、电动汽车充电、博弈论、Hotelling 模型、Stackelberg 博弈、充电基础设施投资、动态需求。
 
 ---
 
@@ -134,7 +144,7 @@ where:
 ## Repository Structure
 
 ```
-code_to_public/
+TTE26-charging-station-upgrade-time/
 ├── README.md                              # This file
 ├── LICENSE                                # MIT License
 ├── CITATION.cff                           # Machine-readable citation
@@ -186,8 +196,8 @@ code_to_public/
 
 ```bash
 # Clone the repository
-git clone https://github.com/<your-username>/charging-station-upgrade-time.git
-cd charging-station-upgrade-time
+git clone https://github.com/T-Lab-CUHKSZ/TTE26-charging-station-upgrade-time.git
+cd TTE26-charging-station-upgrade-time
 
 # Install dependencies
 pip install -r requirements.txt
@@ -405,6 +415,25 @@ pi_A^{F-S} = integral from t_A to t_B of [
 
 3. **Dynamic demand (counter-intuitive)**: When the adoption rate `rho_lam` of fast-charging-only users exceeds the profit discount rate `rho`, the optimal strategy can become "never upgrade" — the market evolves faster than the investment can be recouped.
 
+### Results at a Glance
+
+Running `python examples/quick_start.py` with the Shenzhen-calibrated parameters
+(`K = 280,000 CNY`, `L = 5.5 km`, `rho = 0.0079/month`, `rho_k = 0.0341/month`)
+gives:
+
+| Scenario | CS A | CS B | Notes |
+|----------|------|------|-------|
+| Monopoly | 82.4 months (6.9 yr) | 251.9 months (21.0 yr) | single operator, total profit 4.63e5 CNY |
+| Duopoly (Stackelberg) | leader: 83.1 months (6.9 yr) | follower: 153.1 months (12.8 yr) | follower waits 70.0 months longer |
+| Dynamic demand (`rho_lam = 0.2`) | leader: 84.5 months (7.0 yr) | follower: 153.6 months (12.8 yr) | "never upgrade" when `rho_lam > rho` |
+
+Sensitivity to the update cost `K` (duopoly):
+
+| K (CNY) | 100,000 | 200,000 | 300,000 | 500,000 | 1,000,000 |
+|---------|---------|---------|---------|---------|-----------|
+| `t_A` (months) | 70.4 | 76.2 | 84.7 | 97.9 | 118.5 |
+| `t_B` (months) | 100.3 | 133.1 | 157.4 | 190.5 | 238.1 |
+
 ---
 
 ## Citation
@@ -413,10 +442,15 @@ If you use this code in your research, please cite the paper:
 
 ```bibtex
 @article{yan2026economical,
-  title={Economical analysis of optimal charging station upgrade time},
+  title={Economical Analysis of Optimal Charging Station Upgrade Time},
   author={Yan, Huanyu and Zheng, Nanjun and Zhao, Dule and Tang, Xiaoying},
   journal={IEEE Transactions on Transportation Electrification},
   year={2026},
+  volume={12},
+  number={3},
+  pages={5164--5178},
+  doi={10.1109/TTE.2026.3667065},
+  url={https://doi.org/10.1109/TTE.2026.3667065},
   publisher={IEEE}
 }
 ```
@@ -447,6 +481,24 @@ paper_doi: "10.1109/TTE.2026.3667065"
 paper_url: "https://ieeexplore.ieee.org/abstract/document/11406201"
 journal: "IEEE Transactions on Transportation Electrification"
 year: 2026
+doi: "10.1109/TTE.2026.3667065"
+repository: "https://github.com/T-Lab-CUHKSZ/TTE26-charging-station-upgrade-time"
+keywords:
+  - charging station
+  - upgrade time
+  - game theory
+  - Hotelling model
+  - Stackelberg game
+  - electric vehicle
+  - dynamic demand
+keywords_zh:
+  - 充电站升级
+  - 升级时机
+  - 电动汽车充电
+  - 博弈论
+  - Hotelling模型
+  - Stackelberg博弈
+  - 充电基础设施
 authors:
   - name: Huanyu Yan
     email: huanyuyan@link.cuhk.edu.cn
