@@ -91,13 +91,15 @@ We model this decision using **game theory** and the **Hotelling spatial competi
 
 ## 中文摘要
 
-本文研究充电站运营商何时将慢充（AC）升级为快充（DC）的最优时机。我们同时考虑两类因素：充电站之间的空间竞争（Hotelling 模型），以及设备成本随时间下降、快充用户比例随时间上升的动态过程。文章构建多层级博弈框架，分别求解垄断、双寡头（Stackelberg）和动态需求三种情形下的最优升级时间，并证明非凹利润函数下全局最优解的存在性与唯一性。基于深圳真实数据校准的算例表明，当快充用户比例的增长率超过利润折现率时，"永不升级"反而可能是最优策略。
+本文《Economical Analysis of Optimal Charging Station Upgrade Time》（IEEE TTE 2026，DOI: 10.1109/TTE.2026.3667065）研究充电站运营商何时将慢充（AC）升级为快充（DC）的最优时机。我们同时考虑两类因素：充电站之间的空间竞争（Hotelling 模型），以及设备成本随时间下降、快充用户比例随时间上升的动态过程。文章构建多层级博弈框架，分别求解垄断、双寡头（Stackelberg）和动态需求三种情形下的最优升级时间，并证明非凹利润函数下全局最优解的存在性与唯一性。基于深圳真实数据校准的算例表明，当快充用户比例的增长率超过利润折现率时，"永不升级"反而可能是最优策略。
 
 **关键词**：充电站升级、升级时机、电动汽车充电、博弈论、Hotelling 模型、Stackelberg 博弈、充电基础设施投资、动态需求。
 
 ---
 
 ## Key Contributions
+
+Main contributions of this paper on optimal charging station upgrade timing (IEEE TTE 2026):
 
 1. **Multi-level game framework**: Combines the Hotelling model with Stackelberg game theory to capture both spatial competition and temporal upgrade decisions.
 2. **Three market scenarios analyzed**:
@@ -110,6 +112,8 @@ We model this decision using **game theory** and the **Hotelling spatial competi
 ---
 
 ## Method Summary
+
+Model setup used in this paper (Hotelling + Stackelberg, IEEE TTE 2026):
 
 ### Market Model
 
@@ -304,6 +308,8 @@ Figures are saved to `../figures/`.
 
 ## Key Parameters
 
+Shenzhen-calibrated parameters for the upgrade-timing model in this paper:
+
 All monetary values are in **CNY** (Chinese Yuan). Distance in **km**. Time in **months**.
 
 ### Real-world parameters (calibrated from Shenzhen, China data)
@@ -340,6 +346,8 @@ When `run_real = False` in the config files, the following default values are us
 ---
 
 ## Mathematical Model
+
+Equations behind the optimal upgrade times derived in this paper:
 
 ### Hotelling Model (Nash Equilibrium)
 
@@ -408,6 +416,8 @@ pi_A^{F-S} = integral from t_A to t_B of [
 ---
 
 ## Key Findings
+
+Main results of this paper on charging station upgrade timing:
 
 1. **Monopoly**: If update cost is low relative to the price premium, immediate upgrade is optimal. Otherwise, a closed-form delayed upgrade time exists.
 
